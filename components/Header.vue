@@ -16,7 +16,7 @@ const handleLogout = () => {
 
 const navigation = [
   { name: 'Чат', href: '/chat' },
-  { name: 'Документы', href: '/documents' },
+  { name: 'Документы', href: '/docs' },
 ]
 
 // Используем Sheet из shadcn-vue

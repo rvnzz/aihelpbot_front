@@ -34,6 +34,67 @@ export interface BodyLoginApiV1LoginPost {
   client_secret?: string | null;
 }
 
+/** Chat */
+export interface Chat {
+  /** Title */
+  title: string;
+  /** Id */
+  id: number;
+  /**
+   * Created At
+   * @format date-time
+   */
+  created_at: string;
+  /** User Id */
+  user_id: number;
+  /**
+   * Messages
+   * @default []
+   */
+  messages?: ChatMessage[];
+}
+
+/** ChatBrief */
+export interface ChatBrief {
+  /** Id */
+  id: number;
+  /** Title */
+  title: string;
+  /** User Id */
+  user_id: number;
+  /**
+   * Created At
+   * @format date-time
+   */
+  created_at: string;
+}
+
+/** ChatCreate */
+export interface ChatCreate {
+  /** Title */
+  title: string;
+}
+
+/** ChatMessage */
+export interface ChatMessage {
+  /** Content */
+  content: string;
+  /**
+   * Is User
+   * @default true
+   */
+  is_user?: boolean;
+  /** Id */
+  id: number;
+  /**
+   * Created At
+   * @format date-time
+   */
+  created_at: string;
+  /** Chat Id */
+  chat_id: number;
+}
+
 /** Document */
 export interface Document {
   /** Title */
@@ -151,3 +212,11 @@ export type DeleteDocumentApiV1DocumentsDocumentIdDeleteError = HTTPValidationEr
 export type CreateManagerApiV1UsersManagersPostError = HTTPValidationError;
 
 export type ReadUsersApiV1UsersUsersGetError = HTTPValidationError;
+
+export type CreateChatApiV1ChatPostError = HTTPValidationError;
+
+export type GetChatHistoryApiV1ChatChatIdHistoryGetError = HTTPValidationError;
+
+export type GetChatApiV1ChatChatIdGetError = HTTPValidationError;
+
+export type RenameChatApiV1ChatChatIdRenamePutError = HTTPValidationError;

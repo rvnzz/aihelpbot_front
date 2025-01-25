@@ -12,15 +12,23 @@
 import {
   BodyCreateDocumentsApiV1DocumentsUploadPost,
   BodyLoginApiV1LoginPost,
+  Chat,
+  ChatBrief,
+  ChatCreate,
+  ChatMessage,
+  CreateChatApiV1ChatPostError,
   CreateDocumentsApiV1DocumentsUploadPostError,
   CreateManagerApiV1UsersManagersPostError,
   DeleteDocumentApiV1DocumentsDocumentIdDeleteError,
   Document,
   DownloadDocumentApiV1DocumentsDownloadDocumentIdGetError,
+  GetChatApiV1ChatChatIdGetError,
+  GetChatHistoryApiV1ChatChatIdHistoryGetError,
   LoginApiV1LoginPostError,
   ReadDocumentsApiV1DocumentsGetError,
   ReadUsersApiV1UsersUsersGetError,
   RegisterApiV1RegisterPostError,
+  RenameChatApiV1ChatChatIdRenamePutError,
   Token,
   UploadResult,
   User,
@@ -232,6 +240,110 @@ export class Api<SecurityDataType = unknown> extends HttpClient<SecurityDataType
     this.request<User[], ReadUsersApiV1UsersUsersGetError>({
       path: `/api/v1/users/users`,
       method: "GET",
+      query: query,
+      secure: true,
+      format: "json",
+      ...params,
+    });
+  /**
+   * No description
+   *
+   * @tags chat
+   * @name GetChatsApiV1ChatGet
+   * @summary Get Chats
+   * @request GET:/api/v1/chat/
+   * @secure
+   * @response `200` `(ChatBrief)[]` Successful Response
+   */
+  getChatsApiV1ChatGet = (params: RequestParams = {}) =>
+    this.request<ChatBrief[], any>({
+      path: `/api/v1/chat/`,
+      method: "GET",
+      secure: true,
+      format: "json",
+      ...params,
+    });
+  /**
+   * No description
+   *
+   * @tags chat
+   * @name CreateChatApiV1ChatPost
+   * @summary Create Chat
+   * @request POST:/api/v1/chat/
+   * @secure
+   * @response `200` `Chat` Successful Response
+   * @response `422` `HTTPValidationError` Validation Error
+   */
+  createChatApiV1ChatPost = (data: ChatCreate, params: RequestParams = {}) =>
+    this.request<Chat, CreateChatApiV1ChatPostError>({
+      path: `/api/v1/chat/`,
+      method: "POST",
+      body: data,
+      secure: true,
+      type: ContentType.Json,
+      format: "json",
+      ...params,
+    });
+  /**
+   * No description
+   *
+   * @tags chat
+   * @name GetChatHistoryApiV1ChatChatIdHistoryGet
+   * @summary Get Chat History
+   * @request GET:/api/v1/chat/{chat_id}/history
+   * @secure
+   * @response `200` `(ChatMessage)[]` Successful Response
+   * @response `422` `HTTPValidationError` Validation Error
+   */
+  getChatHistoryApiV1ChatChatIdHistoryGet = (chatId: number, params: RequestParams = {}) =>
+    this.request<ChatMessage[], GetChatHistoryApiV1ChatChatIdHistoryGetError>({
+      path: `/api/v1/chat/${chatId}/history`,
+      method: "GET",
+      secure: true,
+      format: "json",
+      ...params,
+    });
+  /**
+   * No description
+   *
+   * @tags chat
+   * @name GetChatApiV1ChatChatIdGet
+   * @summary Get Chat
+   * @request GET:/api/v1/chat/{chat_id}
+   * @secure
+   * @response `200` `ChatBrief` Successful Response
+   * @response `422` `HTTPValidationError` Validation Error
+   */
+  getChatApiV1ChatChatIdGet = (chatId: number, params: RequestParams = {}) =>
+    this.request<ChatBrief, GetChatApiV1ChatChatIdGetError>({
+      path: `/api/v1/chat/${chatId}`,
+      method: "GET",
+      secure: true,
+      format: "json",
+      ...params,
+    });
+  /**
+   * No description
+   *
+   * @tags chat
+   * @name RenameChatApiV1ChatChatIdRenamePut
+   * @summary Rename Chat
+   * @request PUT:/api/v1/chat/{chat_id}/rename
+   * @secure
+   * @response `200` `any` Successful Response
+   * @response `422` `HTTPValidationError` Validation Error
+   */
+  renameChatApiV1ChatChatIdRenamePut = (
+    chatId: number,
+    query: {
+      /** Title */
+      title: string;
+    },
+    params: RequestParams = {},
+  ) =>
+    this.request<any, RenameChatApiV1ChatChatIdRenamePutError>({
+      path: `/api/v1/chat/${chatId}/rename`,
+      method: "PUT",
       query: query,
       secure: true,
       format: "json",

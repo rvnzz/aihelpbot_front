@@ -36,5 +36,9 @@ export default defineNuxtConfig({
       mode: 'out-in'
     },
     layoutTransition: { name: 'layout', mode: 'out-in' }
-  }
+  },
+  routeRules: {
+    '/chat': { ssr: false },
+    '/docs': { ssr: false },
+  },
 })

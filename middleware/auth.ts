@@ -9,13 +9,13 @@ declare module '#app' {
 import { useAuthStore } from '@/stores/auth'
 
 export default defineNuxtRouteMiddleware((to, from) => {
-    const auth = useAuthStore()
-    console.log(auth)
+    // Проверяем, выполняется ли код на клиенте
 
-    // Проверяем, авторизован ли пользователь
-    if (!auth?.loggedIn) {
-        // Если нет - перенаправляем на страницу входа
-        // Сохраняем URL, куда пользователь пытался попасть
+    const auth = useAuthStore()
+    auth.initializeAuth()
+
+    console.log(auth.isAuthenticated)
+    if (!auth?.isAuthenticated) {
         return navigateTo({
             path: '/login',
             query: {
