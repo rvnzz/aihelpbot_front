@@ -51,15 +51,37 @@ const connectWebSocket = (chatId: number) => {
 
   socket.value.onmessage = (event) => {
     const data = JSON.parse(event.data)
-    if (data.type === 'response') {
-      isWaitingResponse.value = false
-      messages.value.push({
-        id: data.messageId,
-        content: data.content,
-        is_user: false,
-        chat_id: currentChat.value?.id as number,
-        created_at: new Date().toISOString()
-      })
+    if (data.type === 'stream') {
+      if (isWaitingResponse.value) {
+        // Заменяем содержимое последнего сообщения в чате
+        const lastMessage = messages.value[messages.value.length - 1]
+        if (lastMessage && !lastMessage.is_user) {
+          lastMessage.content = data.content
+        } else {
+          isWaitingResponse.value = false  // Убираем Skeleton при первом ответе
+          // Создаем новое сообщение для первого чанка
+          messages.value.push({
+            id: data.messageId,
+            content: data.content,
+            is_user: false,
+            chat_id: currentChat.value?.id as number,
+            created_at: new Date().toISOString()
+          })
+        }
+      } else {
+        isWaitingResponse.value = true
+        messages.value.push({
+          id: data.messageId,
+          content: data.content,
+          is_user: false,
+          chat_id: currentChat.value?.id as number,
+          created_at: new Date().toISOString()
+        })
+      }
+
+      if (data.end_of_stream) {
+        isWaitingResponse.value = false
+      }
     } else if (data.type === 'error') {
       isWaitingResponse.value = false
       console.error(data.content)
