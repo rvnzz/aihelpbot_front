@@ -19,6 +19,7 @@ import {
   CreateChatApiV1ChatPostError,
   CreateDocumentsApiV1DocumentsUploadPostError,
   CreateManagerApiV1UsersManagersPostError,
+  DeleteChatApiV1ChatChatIdDeleteError,
   DeleteDocumentApiV1DocumentsDocumentIdDeleteError,
   Document,
   DownloadDocumentApiV1DocumentsDownloadDocumentIdGetError,
@@ -320,6 +321,24 @@ export class Api<SecurityDataType = unknown> extends HttpClient<SecurityDataType
       method: "GET",
       secure: true,
       format: "json",
+      ...params,
+    });
+  /**
+   * No description
+   *
+   * @tags chat
+   * @name DeleteChatApiV1ChatChatIdDelete
+   * @summary Delete Chat
+   * @request DELETE:/api/v1/chat/{chat_id}
+   * @secure
+   * @response `204` `void` Successful Response
+   * @response `422` `HTTPValidationError` Validation Error
+   */
+  deleteChatApiV1ChatChatIdDelete = (chatId: number, params: RequestParams = {}) =>
+    this.request<void, DeleteChatApiV1ChatChatIdDeleteError>({
+      path: `/api/v1/chat/${chatId}`,
+      method: "DELETE",
+      secure: true,
       ...params,
     });
   /**

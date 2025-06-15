@@ -219,4 +219,6 @@ export type GetChatHistoryApiV1ChatChatIdHistoryGetError = HTTPValidationError;
 
 export type GetChatApiV1ChatChatIdGetError = HTTPValidationError;
 
+export type DeleteChatApiV1ChatChatIdDeleteError = HTTPValidationError;
+
 export type RenameChatApiV1ChatChatIdRenamePutError = HTTPValidationError;

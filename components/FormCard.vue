@@ -16,7 +16,7 @@ defineSlots<{
 </script>
 
 <template>
-    <div class="flex min-h-screen items-center justify-center ">
+    <div class="flex min-h-screen items-center justify-center">
         <Card :class="width">
             <CardHeader>
                 <CardTitle>{{ title }}</CardTitle>

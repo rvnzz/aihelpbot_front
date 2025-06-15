@@ -19,7 +19,7 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      BACKEND_URL: "http://localhost:8000",
+      BACKEND_URL: "https://aihelpbot.ru",
     },
   },
   plugins: [
@@ -35,10 +35,29 @@ export default defineNuxtConfig({
       name: 'page',
       mode: 'out-in'
     },
-    layoutTransition: { name: 'layout', mode: 'out-in' }
+    layoutTransition: { name: 'layout', mode: 'out-in' },
+    head: {
+      link: [
+        {
+          rel: 'preload',
+          as: 'fetch',
+          href: '/_nuxt/builds/meta/dev.json',
+          crossorigin: 'anonymous'
+        }
+      ]
+    }
   },
   routeRules: {
     '/chat': { ssr: false },
     '/docs': { ssr: false },
   },
+  nitro: {
+    routeRules: {
+      '/**/*.css': {
+        headers: {
+          'Content-Type': 'text/css'
+        }
+      }
+    }
+  }
 })
