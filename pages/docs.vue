@@ -1,7 +1,7 @@
 <template>
     <div class="container mx-auto py-6 space-y-6 px-4">
         <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <h1 class="text-2xl font-bold">Документы</h1>
+            <h1 class="text-3xl font-bold">Документы</h1>
 
             <Button @click="showUploadDialog = true" class="w-full sm:w-auto">
                 <Icon name="ph:upload-simple-bold" class="w-4 h-4 mr-2" />
@@ -47,11 +47,13 @@
 
                 <DialogFooter class="flex-col sm:flex-row gap-2">
                     <Button variant="outline" @click="showUploadDialog = false" class="w-full sm:w-auto">
+                        <Icon name="ph:x-bold" class="w-4 h-4 mr-2" />
                         Отмена
                     </Button>
                     <Button :disabled="!selectedFiles.length || isUploading" @click="uploadFiles"
                         class="w-full sm:w-auto">
-                        <Icon v-if="isUploading" name="svg-spinners:180-ring" />
+                        <Icon v-if="isUploading" name="svg-spinners:180-ring" class="w-4 h-4 mr-2" />
+                        <Icon v-else name="ph:upload-simple-bold" class="w-4 h-4 mr-2" />
                         {{ isUploading ? 'Загрузка...' : 'Загрузить' }}
                     </Button>
                 </DialogFooter>
@@ -71,6 +73,7 @@
 
                 <DialogFooter class="flex-col sm:flex-row gap-2">
                     <Button variant="outline" @click="showDeleteDialog = false" class="w-full sm:w-auto">
+                        <Icon name="ph:x-bold" class="w-4 h-4 mr-2" />
                         Отмена
                     </Button>
                     <Button variant="destructive" @click="confirmDelete" class="w-full sm:w-auto">

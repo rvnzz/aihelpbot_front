@@ -7,7 +7,6 @@ import type { ChatBrief, Chat, ChatMessage } from '@/api/generated/data-contract
 import { useToast } from '@/components/ui/toast/use-toast'
 import { marked } from 'marked'
 import { ref, onMounted, watch, onUnmounted } from 'vue'
-import { Icon } from '#components'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -71,7 +70,7 @@ const connectWebSocket = (chatId: number) => {
 
   const connect = () => {
     connecting.value = true
-    socket.value = new WebSocket(`wss://aihelpbot.ru/api/v1/chat/ws/${chatId}?token=${token}`)
+    socket.value = new WebSocket(`ws://localhost:8000/api/v1/chat/ws/${chatId}?token=${token}`)
 
     socket.value.onopen = () => {
       connecting.value = false

@@ -10,10 +10,6 @@
                 <SheetTitle>Меню</SheetTitle>
             </SheetHeader>
             <div class="flex flex-col gap-4 mt-4">
-                <NuxtLink to="/chat" class="flex items-center gap-2 p-2 rounded-lg hover:bg-muted transition-colors">
-                    <Icon name="ph:chat-circle-bold" class="w-5 h-5" />
-                    <span>Чат</span>
-                </NuxtLink>
                 <NuxtLink to="/docs" class="flex items-center gap-2 p-2 rounded-lg hover:bg-muted transition-colors">
                     <Icon name="ph:file-text-bold" class="w-5 h-5" />
                     <span>Документы</span>

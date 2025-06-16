@@ -12,6 +12,8 @@ module.exports = {
       padding: "2rem",
       screens: {
         "2xl": "1400px",
+        "3xl": "1600px",
+        "4xl": "1920px",
       },
     },
     extend: {
@@ -79,6 +81,15 @@ module.exports = {
         "accordion-up": "accordion-up 0.2s ease-out",
         "collapsible-down": "collapsible-down 0.2s ease-in-out",
         "collapsible-up": "collapsible-up 0.2s ease-in-out",
+      },
+      fontSize: {
+        'base': '1.125rem', // 18px
+        'sm': '1rem', // 16px
+        'xs': '0.875rem', // 14px
+        '2xl': '1.5rem', // 24px
+        '3xl': '1.875rem', // 30px
+        '4xl': '2.25rem', // 36px
+        '5xl': '3rem', // 48px
       },
     },
   },

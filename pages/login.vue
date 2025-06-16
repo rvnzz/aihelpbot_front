@@ -1,4 +1,8 @@
 <script lang="ts" setup>
+definePageMeta({
+    middleware: ['guest']
+})
+
 import { useForm } from 'vee-validate'
 import * as z from 'zod'
 import { toTypedSchema } from '@vee-validate/zod'
@@ -23,6 +27,8 @@ const { toast } = useToast()
 const auth = useAuthStore()
 const { handleSubmit } = form
 
+const router = useRouter()
+
 const onSubmit = handleSubmit(async (values) => {
   if (isLoading.value) return
 
@@ -41,7 +47,7 @@ const onSubmit = handleSubmit(async (values) => {
       description: 'Вы успешно вошли в систему',
       variant: 'default'
     })
-    window.location.replace('https://aihelpbot.ru/chat')
+    router.push('/')
   } catch (error) {
     console.error('Ошибка авторизации:', error)
     toast({
@@ -80,6 +86,7 @@ const onSubmit = handleSubmit(async (values) => {
           </div>
           <Button type="submit" class="w-full" :disabled="isLoading">
             <Icon v-if="isLoading" name="svg-spinners:180-ring" class="w-4 h-4 mr-2" />
+            <Icon v-else name="ph:sign-in-bold" class="w-4 h-4 mr-2" />
             {{ isLoading ? 'Вход...' : 'Войти' }}
           </Button>
         </form>

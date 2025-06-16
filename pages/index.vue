@@ -4,10 +4,7 @@ definePageMeta({
 })
 
 const router = useRouter()
-
-onMounted(() => {
-  router.push('/chat')
-})
+router.push('/chat')
 </script>
 
 <template>

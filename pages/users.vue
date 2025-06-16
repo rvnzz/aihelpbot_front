@@ -3,6 +3,7 @@
         <div class="flex justify-between items-center mb-8">
             <h1 class="text-3xl font-bold">Управление менеджерами</h1>
             <Button @click="showAddUserModal = true">
+                <Icon name="ph:user-plus-bold" class="w-4 h-4 mr-2" />
                 Добавить пользователя
             </Button>
         </div>
@@ -25,6 +26,7 @@
                     <TableCell>
                         <Button variant="ghost" size="sm" class="text-red-600 hover:text-red-900"
                             @click="deleteUser(user.id)">
+                            <Icon name="ph:trash-bold" class="w-4 h-4 mr-2" />
                             Удалить
                         </Button>
                     </TableCell>
@@ -65,9 +67,11 @@
                     </div>
                     <DialogFooter>
                         <Button type="button" variant="outline" @click="showAddUserModal = false">
+                            <Icon name="ph:x-bold" class="w-4 h-4 mr-2" />
                             Отмена
                         </Button>
                         <Button type="submit">
+                            <Icon name="ph:check-bold" class="w-4 h-4 mr-2" />
                             Сохранить
                         </Button>
                     </DialogFooter>

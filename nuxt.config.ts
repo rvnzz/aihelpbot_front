@@ -19,7 +19,7 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      BACKEND_URL: "https://aihelpbot.ru",
+      BACKEND_URL: "http://localhost:8000",
     },
   },
   plugins: [

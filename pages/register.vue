@@ -1,4 +1,8 @@
 <script lang="ts" setup>
+definePageMeta({
+    middleware: ['guest']
+})
+
 import { useForm } from 'vee-validate'
 import * as z from 'zod'
 import { toTypedSchema } from '@vee-validate/zod'
@@ -26,6 +30,8 @@ const { toast } = useToast()
 const auth = useAuthStore()
 const { handleSubmit } = form
 
+const router = useRouter()
+
 const onSubmit = handleSubmit(async (values) => {
     try {
         const { $apiService } = useNuxtApp()
@@ -41,7 +47,7 @@ const onSubmit = handleSubmit(async (values) => {
             description: 'Вы успешно зарегистрировались в системе',
             variant: 'default'
         })
-        navigateTo('/')
+        router.push('/')
     } catch (error) {
         console.error('Ошибка регистрации:', error)
         toast({
@@ -88,6 +94,7 @@ const onSubmit = handleSubmit(async (values) => {
                 </div>
 
                 <Button type="submit" class="w-full">
+                    <Icon name="ph:user-plus-bold" class="w-4 h-4 mr-2" />
                     Зарегистрироваться
                 </Button>
             </div>
