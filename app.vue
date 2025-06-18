@@ -3,10 +3,7 @@
         <!-- Мобильное меню -->
         <div class="md:hidden fixed top-0 left-0 right-0 z-[60] bg-background border-b">
             <div class="flex items-center justify-between p-4">
-                <NuxtLink :to="auth.isAuthenticated ? '/chat' : '/'" class="flex items-center">
-                    <img v-if="isDark" src="/img/logo_light.svg" alt="AI Help Bot" class="h-8" />
-                    <img v-else src="/img/logo_dark.svg" alt="AI Help Bot" class="h-8" />
-                </NuxtLink>
+                <Logo :to="auth.isAuthenticated ? '/chat' : '/'" class="h-8" />
                 <Button variant="ghost" size="icon" @click="isMobileMenuOpen = !isMobileMenuOpen">
                     <Icon :name="isMobileMenuOpen ? 'ph:x-bold' : 'ph:list-bold'" class="w-6 h-6" />
                 </Button>
@@ -15,16 +12,13 @@
 
         <!-- Сайдбар -->
         <aside :class="[
-            'w-full md:w-64 bg-background h-screen flex flex-col fixed md:static transition-transform duration-300 ease-in-out z-[55]',
+            'w-full md:w-64 bg-background h-[calc(100vh-4rem)] md:h-screen flex flex-col fixed md:static transition-transform duration-300 ease-in-out z-[55]',
             isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0',
             'md:top-0 top-16'
         ]">
             <!-- Логотип (только для десктопа) -->
             <div class="p-4 hidden md:block">
-                <NuxtLink :to="auth.isAuthenticated ? '/chat' : '/'" class="flex items-center justify-center w-full">
-                    <img v-if="isDark" src="/img/logo_light.svg" alt="AI Help Bot" class="h-12" />
-                    <img v-else src="/img/logo_dark.svg" alt="AI Help Bot" class="h-12" />
-                </NuxtLink>
+                <Logo :to="auth.isAuthenticated ? '/chat' : '/'" class="h-12 w-full flex items-center justify-center" />
             </div>
 
             <!-- Навигация -->
@@ -58,9 +52,9 @@
                                 <NuxtLink :to="`/chat/${chat.id}`" class="flex-1 flex items-center gap-2 min-w-0"
                                     @click="isMobileMenuOpen = false">
                                     <Icon name="ph:chat-circle-bold" class="w-5 h-5 flex-shrink-0" />
-                                    <span class="truncate max-w-[150px]">{{ chat.title }}</span>
+                                    <span class="truncate max-w-[260px] sm:max-w-[150px] md:max-w-[180px] lg:max-w-[200px]">{{ chat.title }}</span>
                                 </NuxtLink>
-                                <Button variant="ghost" size="icon" class="opacity-0 group-hover:opacity-100 flex-shrink-0"
+                                <Button variant="ghost" size="icon" class="md:opacity-0 md:group-hover:opacity-100 flex-shrink-0"
                                     @click="confirmDeleteChat(chat)">
                                     <Icon name="ph:trash-bold" class="w-4 h-4 text-destructive" />
                                 </Button>
@@ -126,8 +120,8 @@
         </Button>
 
         <!-- Диалог подтверждения удаления -->
-        <Dialog v-model:open="isDeleteDialogOpen">
-            <DialogContent>
+        <Dialog v-model:open="isDeleteDialogOpen" class="z-[70]">
+            <DialogContent class="z-[71]">
                 <DialogHeader>
                     <DialogTitle>Удаление чата</DialogTitle>
                     <DialogDescription>
@@ -152,11 +146,7 @@
 
 <style scoped>
 /* Добавляем стили для корректной высоты на мобильных устройствах */
-@media (max-width: 768px) {
-    .h-[100dvh] {
-        height: calc(100dvh - 4rem); /* 4rem = 64px (высота хедера) */
-    }
-}
+
 
 .icon {
     display: block;
@@ -216,6 +206,17 @@
         border-color var(--transition-duration) ease,
         color var(--transition-duration) ease;
 }
+
+/* Увеличиваем z-index для диалогов на мобильных устройствах */
+@media (max-width: 768px) {
+    :global([data-radix-dialog-overlay]) {
+        z-index: 70 !important;
+    }
+    
+    :global([data-radix-dialog-content]) {
+        z-index: 71 !important;
+    }
+}
 </style>
 
 <script setup lang="ts">
@@ -232,7 +233,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog'
 import { useWebSocket } from '@/composables/useWebSocket'
-import { onClickOutside } from '@/composables/useClickOutside'
+import Logo from '@/components/ui/logo.vue'
 
 const { colorMode, isDark, toggleTheme } = useColorMode()
 const userRole = ref<string>('')
@@ -295,6 +296,7 @@ const fetchChats = async () => {
 }
 
 const createNewChat = async () => {
+    isMobileMenuOpen.value = false
     navigateTo('/')
     await updateChats()
 }
@@ -370,7 +372,6 @@ watch(() => auth.isAuthenticated, (newValue) => {
 let updateInterval: NodeJS.Timeout | null = null
 
 onMounted(() => {
-    isDark.value = colorMode.value === 'dark'
     if (auth.isAuthenticated) {
         checkUserRole()
         // Запускаем периодическое обновление каждые 30 секунд
@@ -410,9 +411,4 @@ const handleLogout = async () => {
         })
     }
 }
-
-// Закрываем мобильное меню при клике вне меню
-onClickOutside(isMobileMenuOpen, () => {
-    isMobileMenuOpen.value = false
-})
 </script>

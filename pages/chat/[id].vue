@@ -63,7 +63,21 @@
 <script lang="ts" setup>
 
 definePageMeta({
-    middleware: ['auth']
+    middleware: ['auth'],
+    title: 'AI Help Bot - Чат'
+})
+
+const route = useRoute()
+
+useHead({
+  title: computed(() => `AI Help Bot - Чат ${route.params.id}`),
+  meta: [
+    { name: 'description', content: 'Диалог с AI помощником в реальном времени' },
+    { property: 'og:title', content: computed(() => `AI Help Bot - Чат ${route.params.id}`) },
+    { property: 'og:description', content: 'Диалог с AI помощником в реальном времени' },
+    { name: 'twitter:title', content: computed(() => `AI Help Bot - Чат ${route.params.id}`) },
+    { name: 'twitter:description', content: 'Диалог с AI помощником в реальном времени' }
+  ]
 })
 
 import type { ChatMessage } from '@/api/generated/data-contracts'
@@ -84,7 +98,6 @@ marked.setOptions({
     breaks: true // переносы строк
 })
 
-const route = useRoute()
 const router = useRouter()
 const { v1: api } = useNuxtApp().$apiService
 const messages = ref<ChatMessage[]>([])
@@ -114,7 +127,7 @@ const connectWebSocket = (chatId: number, initialMessage?: string) => {
 
     const connect = () => {
         connecting.value = true
-        socket.value = new WebSocket(`ws://127.0.0.1:8000/api/v1/chat/ws/${chatId}?token=${token}`)
+        socket.value = new WebSocket(`wss://aihelpbot.ru/api/v1/chat/ws/${chatId}?token=${token}`)
         setSocket(socket.value)
 
         socket.value.onopen = () => {

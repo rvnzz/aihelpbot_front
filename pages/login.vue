@@ -1,6 +1,18 @@
 <script lang="ts" setup>
 definePageMeta({
-    middleware: ['guest']
+    middleware: ['guest'],
+    title: 'AI Help Bot - Вход в систему'
+})
+
+useHead({
+  title: 'AI Help Bot - Вход в систему',
+  meta: [
+    { name: 'description', content: 'Войдите в систему AI Help Bot для доступа к интеллектуальному помощнику' },
+    { property: 'og:title', content: 'AI Help Bot - Вход в систему' },
+    { property: 'og:description', content: 'Войдите в систему AI Help Bot для доступа к интеллектуальному помощнику' },
+    { name: 'twitter:title', content: 'AI Help Bot - Вход в систему' },
+    { name: 'twitter:description', content: 'Войдите в систему AI Help Bot для доступа к интеллектуальному помощнику' }
+  ]
 })
 
 import { useForm } from 'vee-validate'
@@ -13,25 +25,22 @@ import { useColorMode } from '@/composables/use-color-mode'
 
 const isLoading = ref(false)
 
-const form = useForm({
-  validationSchema: toTypedSchema(z.object({
-    email: z.string().email('Некорректный email'),
-    password: z.string().min(1, 'Пароль не может быть пустым')
-  })),
-  initialValues: {
-    email: '',
-    password: ''
-  }
+const formSchema = toTypedSchema(z.object({
+  email: z.string().email('Некорректный email'),
+  password: z.string().min(1, 'Пароль не может быть пустым')
+}))
+
+const { handleSubmit } = useForm({
+  validationSchema: formSchema,
 })
 
 const { toast } = useToast()
 const auth = useAuthStore()
-const { handleSubmit } = form
 
 const router = useRouter()
 
 const colorMode = useColorMode()
-const isDark = computed(() => colorMode.value === 'dark')
+const isDark = computed(() => colorMode.colorMode.value === 'dark')
 
 const onSubmit = handleSubmit(async (values) => {
   if (isLoading.value) return
@@ -76,20 +85,40 @@ const onSubmit = handleSubmit(async (values) => {
       </CardHeader>
       <CardContent>
         <form @submit.prevent="onSubmit" class="space-y-4">
-          <div class="space-y-2">
-            <Label for="email">Email</Label>
-            <Input id="email" :model-value="form.values.email"
-              @update:model-value="form.setFieldValue('email', String($event))" type="email" placeholder="Введите email"
-              required class="w-full" />
-            <span v-if="form.errors.email" class="text-sm text-destructive">{{ form.errors.email }}</span>
-          </div>
-          <div class="space-y-2">
-            <Label for="password">Пароль</Label>
-            <Input id="password" :model-value="form.values.password"
-              @update:model-value="form.setFieldValue('password', String($event))" type="password"
-              placeholder="Введите пароль" required class="w-full" />
-            <span v-if="form.errors.password" class="text-sm text-destructive">{{ form.errors.password }}</span>
-          </div>
+          <FormField v-slot="{ componentField }" name="email">
+            <FormItem>
+              <FormLabel for="email">Email</FormLabel>
+              <FormControl>
+                <Input 
+                  id="email" 
+                  type="email" 
+                  placeholder="Введите email"
+                  required 
+                  class="w-full" 
+                  v-bind="componentField" 
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          </FormField>
+          
+          <FormField v-slot="{ componentField }" name="password">
+            <FormItem>
+              <FormLabel for="password">Пароль</FormLabel>
+              <FormControl>
+                <Input 
+                  id="password" 
+                  type="password"
+                  placeholder="Введите пароль" 
+                  required 
+                  class="w-full" 
+                  v-bind="componentField" 
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          </FormField>
+          
           <Button type="submit" class="w-full" :disabled="isLoading">
             <Icon v-if="isLoading" name="svg-spinners:180-ring" class="w-4 h-4 mr-2" />
             <Icon v-else name="ph:sign-in-bold" class="w-4 h-4 mr-2" />

@@ -1,5 +1,5 @@
 import { useColorMode as useNuxtColorMode } from '#imports'
-import { computed, ComputedRef } from 'vue'
+import { computed, ComputedRef, ref, watch } from 'vue'
 
 export interface UseColorModeReturn {
     colorMode: {
@@ -8,12 +8,14 @@ export interface UseColorModeReturn {
     }
     isDark: ComputedRef<boolean>
     toggleTheme: () => void
+    isThemeReady: ComputedRef<boolean>
 }
 
 export function useColorMode(): UseColorModeReturn {
     const colorMode = useNuxtColorMode()
     
     const isDark = computed(() => colorMode.value === 'dark')
+    const isThemeReady = computed(() => !!colorMode.value)
     
     const toggleTheme = () => {
         if (!document.startViewTransition) {
@@ -29,6 +31,7 @@ export function useColorMode(): UseColorModeReturn {
     return {
         colorMode,
         isDark,
-        toggleTheme
+        toggleTheme,
+        isThemeReady
     }
 } 

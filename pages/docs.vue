@@ -144,6 +144,22 @@
 </template>
 
 <script setup lang="ts">
+definePageMeta({
+    middleware: ['auth'],
+    title: 'AI Help Bot - Документы'
+})
+
+useHead({
+  title: 'AI Help Bot - Документы',
+  meta: [
+    { name: 'description', content: 'Управление документами и файлами в системе AI Help Bot' },
+    { property: 'og:title', content: 'AI Help Bot - Документы' },
+    { property: 'og:description', content: 'Управление документами и файлами в системе AI Help Bot' },
+    { name: 'twitter:title', content: 'AI Help Bot - Документы' },
+    { name: 'twitter:description', content: 'Управление документами и файлами в системе AI Help Bot' }
+  ]
+})
+
 import { ref, onMounted } from 'vue'
 import type { Document, UploadError } from '@/api/generated/data-contracts'
 import { useToast } from '@/components/ui/toast/use-toast'

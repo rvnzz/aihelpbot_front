@@ -1,6 +1,18 @@
 <script lang="ts" setup>
 definePageMeta({
-    middleware: ['guest']
+    middleware: ['guest'],
+    title: 'AI Help Bot - Регистрация'
+})
+
+useHead({
+  title: 'AI Help Bot - Регистрация',
+  meta: [
+    { name: 'description', content: 'Зарегистрируйтесь в системе AI Help Bot для создания новой учетной записи' },
+    { property: 'og:title', content: 'AI Help Bot - Регистрация' },
+    { property: 'og:description', content: 'Зарегистрируйтесь в системе AI Help Bot для создания новой учетной записи' },
+    { name: 'twitter:title', content: 'AI Help Bot - Регистрация' },
+    { name: 'twitter:description', content: 'Зарегистрируйтесь в системе AI Help Bot для создания новой учетной записи' }
+  ]
 })
 
 import { useForm } from 'vee-validate'
@@ -11,31 +23,27 @@ import { useAuthStore } from '@/stores/auth'
 import { computed } from 'vue'
 import { useColorMode } from '@/composables/use-color-mode'
 
-const form = useForm({
-    validationSchema: toTypedSchema(z.object({
-        email: z.string().email('Некорректный email'),
-        password: z.string()
-            .min(1, 'Пароль не может быть пустым'),
-        confirmPassword: z.string(),
-    }).refine((data) => data.password === data.confirmPassword, {
-        message: "Пароли не совпадают",
-        path: ["confirmPassword"]
-    })),
-    initialValues: {
-        email: '',
-        password: '',
-        confirmPassword: '',
-    }
+const formSchema = toTypedSchema(z.object({
+    email: z.string().email('Некорректный email'),
+    password: z.string()
+        .min(1, 'Пароль не может быть пустым'),
+    confirmPassword: z.string(),
+}).refine((data) => data.password === data.confirmPassword, {
+    message: "Пароли не совпадают",
+    path: ["confirmPassword"]
+}))
+
+const { handleSubmit } = useForm({
+    validationSchema: formSchema,
 })
 
 const { toast } = useToast()
 const auth = useAuthStore()
-const { handleSubmit } = form
 
 const router = useRouter()
 
 const colorMode = useColorMode()
-const isDark = computed(() => colorMode.value === 'dark')
+const isDark = computed(() => colorMode.colorMode.value === 'dark')
 
 const onSubmit = handleSubmit(async (values) => {
     try {
@@ -75,36 +83,51 @@ const onSubmit = handleSubmit(async (values) => {
             </CardHeader>
             <CardContent>
                 <form @submit.prevent="onSubmit" class="space-y-4">
-                    <div class="space-y-2">
-                        <Label for="email">Email</Label>
-                        <Input id="email" type="email" name="email" :model-value="form.values.email"
-                            @update:model-value="form.setFieldValue('email', String($event))"
-                            placeholder="name@example.com" class="w-full" />
-                        <span v-if="form.errors.email" class="text-sm text-destructive">
-                            {{ form.errors.email }}
-                        </span>
-                    </div>
+                    <FormField v-slot="{ componentField }" name="email">
+                        <FormItem>
+                            <FormLabel for="email">Email</FormLabel>
+                            <FormControl>
+                                <Input 
+                                    id="email" 
+                                    type="email" 
+                                    placeholder="name@example.com" 
+                                    class="w-full" 
+                                    v-bind="componentField" 
+                                />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    </FormField>
 
-                    <div class="space-y-2">
-                        <Label for="password">Пароль</Label>
-                        <Input id="password" type="password" name="password" :model-value="form.values.password"
-                            @update:model-value="form.setFieldValue('password', String($event))" 
-                            class="w-full" />
-                        <span v-if="form.errors.password" class="text-sm text-destructive">
-                            {{ form.errors.password }}
-                        </span>
-                    </div>
+                    <FormField v-slot="{ componentField }" name="password">
+                        <FormItem>
+                            <FormLabel for="password">Пароль</FormLabel>
+                            <FormControl>
+                                <Input 
+                                    id="password" 
+                                    type="password" 
+                                    class="w-full" 
+                                    v-bind="componentField" 
+                                />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    </FormField>
 
-                    <div class="space-y-2">
-                        <Label for="confirmPassword">Подтверждение пароля</Label>
-                        <Input id="confirmPassword" type="password" name="confirmPassword"
-                            :model-value="form.values.confirmPassword"
-                            @update:model-value="form.setFieldValue('confirmPassword', String($event))" 
-                            class="w-full" />
-                        <span v-if="form.errors.confirmPassword" class="text-sm text-destructive">
-                            {{ form.errors.confirmPassword }}
-                        </span>
-                    </div>
+                    <FormField v-slot="{ componentField }" name="confirmPassword">
+                        <FormItem>
+                            <FormLabel for="confirmPassword">Подтверждение пароля</FormLabel>
+                            <FormControl>
+                                <Input 
+                                    id="confirmPassword" 
+                                    type="password" 
+                                    class="w-full" 
+                                    v-bind="componentField" 
+                                />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    </FormField>
 
                     <Button type="submit" class="w-full">
                         <Icon name="ph:user-plus-bold" class="w-4 h-4 mr-2" />

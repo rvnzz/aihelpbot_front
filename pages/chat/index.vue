@@ -27,7 +27,19 @@
 
 <script lang="ts" setup>
 definePageMeta({
-    middleware: ['auth']
+    middleware: ['auth'],
+    title: 'AI Help Bot - Чаты'
+})
+
+useHead({
+  title: 'AI Help Bot - Чаты',
+  meta: [
+    { name: 'description', content: 'Начните новый диалог с AI помощником или выберите существующий чат' },
+    { property: 'og:title', content: 'AI Help Bot - Чаты' },
+    { property: 'og:description', content: 'Начните новый диалог с AI помощником или выберите существующий чат' },
+    { name: 'twitter:title', content: 'AI Help Bot - Чаты' },
+    { name: 'twitter:description', content: 'Начните новый диалог с AI помощником или выберите существующий чат' }
+  ]
 })
 
 import { ref, onBeforeUnmount, watch } from 'vue'

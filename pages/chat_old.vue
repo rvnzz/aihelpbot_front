@@ -1,6 +1,18 @@
 <script lang="ts" setup>
 definePageMeta({
-  middleware: ['auth']
+  middleware: ['auth'],
+  title: 'AI Help Bot - Старый чат'
+})
+
+useHead({
+  title: 'AI Help Bot - Старый чат',
+  meta: [
+    { name: 'description', content: 'Устаревшая версия чата с AI помощником' },
+    { property: 'og:title', content: 'AI Help Bot - Старый чат' },
+    { property: 'og:description', content: 'Устаревшая версия чата с AI помощником' },
+    { name: 'twitter:title', content: 'AI Help Bot - Старый чат' },
+    { name: 'twitter:description', content: 'Устаревшая версия чата с AI помощником' }
+  ]
 })
 
 import type { ChatBrief, Chat, ChatMessage } from '@/api/generated/data-contracts'
@@ -70,7 +82,7 @@ const connectWebSocket = (chatId: number) => {
 
   const connect = () => {
     connecting.value = true
-    socket.value = new WebSocket(`ws://127.0.0.1:8000/api/v1/chat/ws/${chatId}?token=${token}`)
+    socket.value = new WebSocket(`wss://aihelpbot.ru/api/v1/chat/ws/${chatId}?token=${token}`)
 
     socket.value.onopen = () => {
       connecting.value = false

@@ -1,6 +1,18 @@
 <script lang="ts" setup>
 definePageMeta({
-  middleware: ['auth']
+  middleware: ['auth'],
+  title: 'AI Help Bot - Главная'
+})
+
+useHead({
+  title: 'AI Help Bot - Главная',
+  meta: [
+    { name: 'description', content: 'AI Help Bot - интеллектуальный помощник для решения ваших задач' },
+    { property: 'og:title', content: 'AI Help Bot - Главная' },
+    { property: 'og:description', content: 'AI Help Bot - интеллектуальный помощник для решения ваших задач' },
+    { name: 'twitter:title', content: 'AI Help Bot - Главная' },
+    { name: 'twitter:description', content: 'AI Help Bot - интеллектуальный помощник для решения ваших задач' }
+  ]
 })
 
 const router = useRouter()

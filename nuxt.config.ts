@@ -10,6 +10,11 @@ export default defineNuxtConfig({
     '@nuxt/icon',
     '@pinia/nuxt'
   ],
+  icon: {
+    serverBundle: {
+      collections: ['svg-spinners', 'ph', ] // <!--- this
+    }
+  },
   colorMode: {
     classSuffix: "",
   },
@@ -19,7 +24,7 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      BACKEND_URL: "http://127.0.0.1:8000",
+      BACKEND_URL: "https://aihelpbot.ru",
     },
   },
   plugins: [

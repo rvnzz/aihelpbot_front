@@ -82,6 +82,22 @@
 </template>
 
 <script setup>
+definePageMeta({
+    middleware: ['auth'],
+    title: 'AI Help Bot - Управление пользователями'
+})
+
+useHead({
+  title: 'AI Help Bot - Управление пользователями',
+  meta: [
+    { name: 'description', content: 'Управление менеджерами и пользователями системы AI Help Bot' },
+    { property: 'og:title', content: 'AI Help Bot - Управление пользователями' },
+    { property: 'og:description', content: 'Управление менеджерами и пользователями системы AI Help Bot' },
+    { name: 'twitter:title', content: 'AI Help Bot - Управление пользователями' },
+    { name: 'twitter:description', content: 'Управление менеджерами и пользователями системы AI Help Bot' }
+  ]
+})
+
 import { ref, onMounted } from 'vue'
 import {
     Table,
