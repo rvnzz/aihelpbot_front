@@ -1,6 +1,6 @@
 <template>
     <div class="container mx-auto px-4 py-8">
-        <div class="flex justify-between items-center mb-8">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
             <h1 class="text-3xl font-bold">Управление менеджерами</h1>
             <Button @click="showAddUserModal = true">
                 <Icon name="ph:user-plus-bold" class="w-4 h-4 mr-2" />
@@ -66,7 +66,7 @@
                         </Select>
                     </div>
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="showAddUserModal = false">
+                        <Button type="button" variant="outline" @click="showAddUserModal = false" class="mb-2 sm:mb-0">
                             <Icon name="ph:x-bold" class="w-4 h-4 mr-2" />
                             Отмена
                         </Button>

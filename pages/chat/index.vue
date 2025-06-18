@@ -75,6 +75,10 @@ const sendMessage = async () => {
         // Сохраняем сообщение в состоянии
         initialMessage.value = messageToSend
         
+        // Обновляем список чатов через событие
+        const event = new CustomEvent('update-chats')
+        window.dispatchEvent(event)
+        
         // Переходим на страницу чата
         router.push(`/chat/${chat.id}`)
         

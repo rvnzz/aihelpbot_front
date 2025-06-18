@@ -10,28 +10,28 @@
                         </div>
                     </template>
                     <template v-else-if="messages.length === 0">
-                        <div class="flex flex-col items-center justify-center h-[calc(100vh-8rem)]">
-                            <h2 class="text-3xl 2xl:text-4xl font-semibold mb-2">Добро пожаловать в чат!</h2>
-                            <p class="text-lg 2xl:text-xl text-muted-foreground">Начните новый диалог, отправив сообщение ниже.</p>
+                        <div class="flex flex-col items-center justify-center h-[calc(100vh-8rem)] px-4 text-center">
+                            <h2 class="text-2xl sm:text-3xl 2xl:text-4xl font-semibold mb-2">Добро пожаловать в чат!</h2>
+                            <p class="text-base sm:text-lg 2xl:text-xl text-muted-foreground">Начните новый диалог, отправив сообщение ниже.</p>
                         </div>
                     </template>
                     <template v-else>
                         <div v-for="message in messages" :key="message.id" class="flex flex-col gap-4">
                             <Card :class="[
-                                'max-w-[90%] md:max-w-[80%] lg:max-w-[70%] 2xl:max-w-[60%]',
+                                'max-w-[95%] sm:max-w-[90%] md:max-w-[80%] lg:max-w-[70%] 2xl:max-w-[60%]',
                                 message.is_user ? 'ml-auto bg-primary text-primary-foreground' : 'mr-auto'
                             ]">
                                 <CardContent class="p-3">
-                                    <div v-if="message.is_user" class="break-words text-base 2xl:text-lg">{{ message.content }}</div>
+                                    <div v-if="message.is_user" class="break-words text-sm sm:text-base 2xl:text-lg">{{ message.content }}</div>
                                     <div v-else v-html="marked(message.content)"
-                                        class="prose dark:prose-invert max-w-none break-words text-base 2xl:text-lg"></div>
+                                        class="prose dark:prose-invert max-w-none break-words text-sm sm:text-base 2xl:text-lg"></div>
                                 </CardContent>
                             </Card>
                         </div>
 
                         <!-- Скелетон для загрузки -->
                         <Card v-if="isWaitingResponse && (!messages.length || (messages.length > 0 && messages[messages.length - 1]?.is_user))" 
-                            class="mr-auto max-w-[90%] md:max-w-[80%] lg:max-w-[70%] 2xl:max-w-[60%]">
+                            class="mr-auto max-w-[95%] sm:max-w-[90%] md:max-w-[80%] lg:max-w-[70%] 2xl:max-w-[60%]">
                             <CardContent class="p-3">
                                 <div class="space-y-3">
                                     <Skeleton class="h-4 w-[250px] bg-muted animate-pulse" />
@@ -45,14 +45,14 @@
             </ScrollArea>
         </div>
 
-        <div class="p-4">
+        <div class="py-2 sm:py-4">
             <div class="container">
-                <form @submit.prevent="sendMessage" class="flex gap-4">
+                <form @submit.prevent="sendMessage" class="flex gap-2 sm:gap-4">
                     <Input v-model="newMessage" placeholder="Введите сообщение..." class="flex-1"
                         :disabled="connecting || isWaitingResponse" @keydown.enter.exact.prevent="sendMessage" />
-                    <Button type="submit" :disabled="connecting || isWaitingResponse">
-                        <Icon v-if="!connecting && !isWaitingResponse" name="ph:paper-plane-right-bold" class="w-4 h-4 mr-2" />
-                        {{ connecting ? 'Подключение...' : isWaitingResponse ? 'Отправка...' : 'Отправить' }}
+                    <Button type="submit" :disabled="connecting || isWaitingResponse" class="shrink-0">
+                        <Icon v-if="!connecting && !isWaitingResponse" name="ph:paper-plane-right-bold" class="w-4 h-4 sm:mr-2" />
+                        <span class="hidden sm:inline">{{ connecting ? 'Подключение...' : isWaitingResponse ? 'Отправка...' : 'Отправить' }}</span>
                     </Button>
                 </form>
             </div>
@@ -114,7 +114,7 @@ const connectWebSocket = (chatId: number, initialMessage?: string) => {
 
     const connect = () => {
         connecting.value = true
-        socket.value = new WebSocket(`ws://localhost:8000/api/v1/chat/ws/${chatId}?token=${token}`)
+        socket.value = new WebSocket(`ws://127.0.0.1:8000/api/v1/chat/ws/${chatId}?token=${token}`)
         setSocket(socket.value)
 
         socket.value.onopen = () => {
@@ -227,11 +227,13 @@ const loadChatHistory = async (chatId: number, initialMessage?: string) => {
     isLoading.value = true
     try {
         const history = await api.getChatHistoryApiV1ChatChatIdHistoryGet(chatId)
-        // Очищаем [END] из истории сообщений
-        messages.value = history.map(message => ({
-            ...message,
-            content: message.content.replace('[END]', '')
-        }))
+        // Очищаем [END] из истории сообщений и фильтруем пустые сообщения
+        messages.value = history
+            .filter(message => message.content.trim() !== '')
+            .map(message => ({
+                ...message,
+                content: message.content.replace('[END]', '')
+            }))
         
         // Если есть начальное сообщение, добавляем его в историю
         if (initialMessage) {
@@ -308,4 +310,69 @@ watch(() => route.params.id, async (newId) => {
         await loadChatHistory(Number(newId))
     }
 })
-</script> 
+</script>
+
+<style scoped>
+.prose {
+    @apply text-sm sm:text-base 2xl:text-lg;
+}
+
+.prose :deep(pre) {
+    @apply overflow-x-auto bg-muted p-4 rounded-md;
+}
+
+.prose :deep(code) {
+    @apply text-sm sm:text-base bg-muted px-1 rounded;
+}
+
+.prose :deep(p) {
+    @apply my-2;
+}
+
+.prose :deep(ul), .prose :deep(ol) {
+    @apply my-2 pl-4;
+}
+
+.prose :deep(li) {
+    @apply my-1;
+}
+
+.prose :deep(h1), .prose :deep(h2), .prose :deep(h3), .prose :deep(h4), .prose :deep(h5), .prose :deep(h6) {
+    @apply mt-4 mb-2 font-semibold;
+}
+
+.prose :deep(h1) { @apply text-2xl; }
+.prose :deep(h2) { @apply text-xl; }
+.prose :deep(h3) { @apply text-lg; }
+.prose :deep(h4) { @apply text-base; }
+.prose :deep(h5) { @apply text-sm; }
+.prose :deep(h6) { @apply text-xs; }
+
+.prose :deep(blockquote) {
+    @apply my-2 pl-4 border-l-4 border-muted-foreground/20;
+}
+
+.prose :deep(table) {
+    @apply w-full my-4 border-collapse;
+}
+
+.prose :deep(th), .prose :deep(td) {
+    @apply p-2 border border-border;
+}
+
+.prose :deep(th) {
+    @apply bg-muted;
+}
+
+.prose :deep(a) {
+    @apply text-primary hover:underline;
+}
+
+.prose :deep(img) {
+    @apply max-w-full h-auto rounded-md;
+}
+
+.prose :deep(hr) {
+    @apply my-4 border-t border-border;
+}
+</style> 

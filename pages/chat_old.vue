@@ -70,7 +70,7 @@ const connectWebSocket = (chatId: number) => {
 
   const connect = () => {
     connecting.value = true
-    socket.value = new WebSocket(`ws://localhost:8000/api/v1/chat/ws/${chatId}?token=${token}`)
+    socket.value = new WebSocket(`ws://127.0.0.1:8000/api/v1/chat/ws/${chatId}?token=${token}`)
 
     socket.value.onopen = () => {
       connecting.value = false
