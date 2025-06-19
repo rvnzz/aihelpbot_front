@@ -4,7 +4,7 @@
             <span class="animate-spin h-8 w-8 border-4 border-gray-300 border-t-transparent rounded-full"></span>
         </template>
         <template v-else>
-            <img v-if="!isDark" :src="logoLight" alt="AI Help Bot" class="h-14" />
+            <img v-if="isDark" :src="logoLight" alt="AI Help Bot" class="h-14" />
             <img v-else :src="logoDark" alt="AI Help Bot" class="h-14" />
         </template>
     </NuxtLink>
@@ -21,6 +21,7 @@ const props = defineProps({
 const { isDark, isThemeReady } = useColorMode()
 const logoLight = '/img/logo_light.svg'
 const logoDark = '/img/logo_dark.svg'
+console.log(isDark.value)
 </script>
 
 <style scoped>

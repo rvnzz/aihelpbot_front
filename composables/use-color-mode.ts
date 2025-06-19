@@ -26,6 +26,8 @@ export function useColorMode(): UseColorModeReturn {
         document.startViewTransition(() => {
             colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
         })
+
+        console.log(colorMode.value)
     }
 
     return {
